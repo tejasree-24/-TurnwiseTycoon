@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turnwise Tycoon - Leaderboard</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    body {
+      padding: 32px 18px 42px;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 6vw, 4.8rem);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      text-shadow: var(--glow-cyan);
+    }
+
+    h1 span { color: var(--neon-pink); text-shadow: var(--glow-pink); }
+
+    .subtitle {
+      margin-top: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.85rem;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+    }
+
+    thead th {
+      text-align: left;
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      color: var(--neon-cyan);
+      text-shadow: var(--glow-cyan);
+      padding: 14px 12px;
+      border-bottom: 1px solid rgba(5, 217, 232, 0.25);
+    }
+
+    tbody td {
+      padding: 14px 12px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.16);
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(168, 85, 247, 0.06);
+    }
+
+    .rank {
+      font-family: var(--font-display);
+      color: var(--neon-pink);
+      text-shadow: var(--glow-pink);
+      font-weight: 700;
+    }
+
+    .loading,
+    .empty,
+    .error {
+      padding: 28px 10px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn { min-width: 180px; padding: 14px 22px; }
+
+    @media (max-width: 900px) {
+      table, thead, tbody, th, td, tr { display: block; }
+      thead { display: none; }
+
+      tbody tr {
+        margin-bottom: 14px;
+        border: 1px solid rgba(232, 220, 200, 0.12);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      tbody td::before {
+        content: attr(data-label);
+        color: var(--text-muted);
+        font-weight: 700;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>Turnwise <span>Leaderboard</span></h1>
+      <p class="subtitle">Top players ranked by victories in the jungle arena</p>
+    </header>
+
+    <section class="panel">
+      <div id="leaderboardState" class="loading">Loading leaderboard...</div>
+      <table id="leaderboardTable" hidden>
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Name</th>
+            <th>Wins</th>
+            <th>Losses</th>
+            <th>Games Played</th>
+            <th>Best Money</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody"></tbody>
+      </table>
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">Back to Home</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const state = document.getElementById('leaderboardState');
+    const table = document.getElementById('leaderboardTable');
+    const body = document.getElementById('leaderboardBody');
+    const apiBase = window.location.protocol === 'file:' ? 'http://localhost:3000' : '';
+
+    function loadLocalRows() {
+      try {
+        const rows = JSON.parse(localStorage.getItem('turnwiseLocalLeaderboard') || '[]');
+        return Array.isArray(rows) ? rows : [];
+      } catch (error) {
+        return [];
+      }
+    }
+
+    function renderRows(rows) {
+      if (!rows.length) {
+        state.className = 'empty';
+        state.textContent = 'No leaderboard data yet. Play a game to create entries.';
+        return;
+      }
+
+      state.hidden = true;
+      table.hidden = false;
+      body.innerHTML = rows.map((row, index) => `
+        <tr>
+          <td data-label="Rank" class="rank">#${index + 1}</td>
+          <td data-label="Name">${row.name || 'Unknown Player'}</td>
+          <td data-label="Wins">${row.wins || 0}</td>
+          <td data-label="Losses">${row.losses || 0}</td>
+          <td data-label="Games Played">${row.gamesPlayed || 0}</td>
+          <td data-label="Best Money">$${row.totalMoney || row.highestMoney || 0}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function loadLeaderboard() {
+      try {
+        const [playerResponse, matchResponse] = await Promise.all([
+          fetch(`${apiBase}/api/player-leaderboard`),
+          fetch(`${apiBase}/api/match-leaderboard`),
+        ]);
+
+        const playerRows = playerResponse.ok ? await playerResponse.json() : [];
+        const legacyRows = matchResponse.ok ? await matchResponse.json() : [];
+
+        console.log('✓ Player leaderboard loaded:', Array.isArray(playerRows) ? playerRows.length : 0, 'players');
+        console.log('✓ Legacy leaderboard loaded:', Array.isArray(legacyRows) ? legacyRows.length : 0, 'results');
+
+        const rows = Array.isArray(legacyRows) && legacyRows.length > 0 ? legacyRows : playerRows;
+        renderRows(rows.slice(0, 10));
+      } catch (error) {
+        console.warn('ℹ Server leaderboard unavailable, checking local cache...');
+        const localRows = loadLocalRows();
+        if (localRows.length) {
+          state.className = 'loading';
+          state.textContent = 'Server unavailable. Showing locally saved leaderboard results.';
+          renderRows(localRows.slice(0, 10));
+          state.hidden = false;
+          return;
+        }
+
+        state.className = 'error';
+        state.textContent = 'Unable to load leaderboard. Start the Node server on port 3000 or play one game to generate local data.';
+        console.error('❌ Leaderboard load failed:', error);
+      }
+    }
+
+    loadLeaderboard();
+  </script>
+</body>
+</html>

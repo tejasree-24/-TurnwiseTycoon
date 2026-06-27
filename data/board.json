@@ -1,0 +1,215 @@
+{
+  "tiles": [
+    {
+      "id": 0,
+      "name": "GO",
+      "type": "start",
+      "icon": "▶️",
+      "description": "Collect $200 salary!",
+      "reward": 200
+    },
+    {
+      "id": 1,
+      "name": "India",
+      "type": "property",
+      "color": "coral",
+      "cost": 100,
+      "rent": [20, 40, 80],
+      "icon": "🇮🇳"
+    },
+    {
+      "id": 2,
+      "name": "Sri Lanka",
+      "type": "property",
+      "color": "coral",
+      "cost": 120,
+      "rent": [25, 50, 100],
+      "icon": "🇱🇰"
+    },
+    {
+      "id": 3,
+      "name": "PENALTY",
+      "type": "penalty",
+      "icon": "⚠️",
+      "description": "Pay a fine!",
+      "amount": -50
+    },
+    {
+      "id": 4,
+      "name": "HOT ZONE",
+      "type": "minigame",
+      "icon": "🔥",
+      "description": "Hot Zone Dash!",
+      "game": "hotzone"
+    },
+    {
+      "id": 5,
+      "name": "Nepal",
+      "type": "property",
+      "color": "teal",
+      "cost": 100,
+      "rent": [20, 40, 80],
+      "icon": "🇳🇵"
+    },
+    {
+      "id": 6,
+      "name": "Bangladesh",
+      "type": "property",
+      "color": "teal",
+      "cost": 140,
+      "rent": [30, 60, 120],
+      "icon": "🇧🇩"
+    },
+    {
+      "id": 7,
+      "name": "VISITING JAIL",
+      "type": "jail",
+      "icon": "🚔",
+      "description": "Just visiting or pay $50!"
+    },
+    {
+      "id": 8,
+      "name": "Pakistan",
+      "type": "property",
+      "color": "indigo",
+      "cost": 160,
+      "rent": [35, 70, 140],
+      "icon": "🇵🇰"
+    },
+    {
+      "id": 9,
+      "name": "China",
+      "type": "property",
+      "color": "indigo",
+      "cost": 180,
+      "rent": [40, 80, 160],
+      "icon": "🇨🇳"
+    },
+    {
+      "id": 10,
+      "name": "BONUS",
+      "type": "bonus",
+      "icon": "🎁",
+      "description": "Collect a bonus!",
+      "amount": 180
+    },
+    {
+      "id": 11,
+      "name": "Brazil",
+      "type": "property",
+      "color": "amber",
+      "cost": 200,
+      "rent": [45, 90, 180],
+      "icon": "🇧🇷"
+    },
+    {
+      "id": 12,
+      "name": "MAZE DUEL",
+      "type": "minigame",
+      "icon": "🧩",
+      "description": "Maze Duel!",
+      "game": "maze"
+    },
+    {
+      "id": 13,
+      "name": "Canada",
+      "type": "property",
+      "color": "amber",
+      "cost": 220,
+      "rent": [50, 100, 200],
+      "icon": "🇨🇦"
+    },
+    {
+      "id": 14,
+      "name": "USA",
+      "type": "property",
+      "color": "amber",
+      "cost": 240,
+      "rent": [55, 110, 220],
+      "icon": "🇺🇸"
+    },
+    {
+      "id": 15,
+      "name": "GO TO JAIL",
+      "type": "gotojail",
+      "icon": "🚔",
+      "description": "Go directly to jail!"
+    },
+    {
+      "id": 16,
+      "name": "France",
+      "type": "property",
+      "color": "violet",
+      "cost": 260,
+      "rent": [60, 120, 240],
+      "icon": "🇫🇷"
+    },
+    {
+      "id": 17,
+      "name": "Germany",
+      "type": "property",
+      "color": "violet",
+      "cost": 280,
+      "rent": [65, 130, 260],
+      "icon": "🇩🇪"
+    },
+    {
+      "id": 18,
+      "name": "MAZE DUEL",
+      "type": "minigame",
+      "icon": "🧩",
+      "description": "Maze Duel!",
+      "game": "maze"
+    },
+    {
+      "id": 19,
+      "name": "London",
+      "type": "property",
+      "color": "violet",
+      "cost": 300,
+      "rent": [70, 140, 280],
+      "icon": "🇬🇧"
+    },
+    {
+      "id": 20,
+      "name": "BONUS",
+      "type": "bonus",
+      "icon": "🎁",
+      "description": "Collect a bonus!",
+      "amount": 160
+    },
+    {
+      "id": 21,
+      "name": "Vietnam",
+      "type": "property",
+      "color": "coral",
+      "cost": 240,
+      "rent": [55, 110, 220],
+      "icon": "🇻🇳"
+    },
+    {
+      "id": 22,
+      "name": "PENALTY",
+      "type": "penalty",
+      "icon": "⚠️",
+      "description": "Pay a fine!",
+      "amount": -75
+    },
+    {
+      "id": 23,
+      "name": "South Korea",
+      "type": "property",
+      "color": "coral",
+      "cost": 220,
+      "rent": [50, 100, 200],
+      "icon": "🇰🇷"
+    },
+    {
+      "id": 24,
+      "name": "FREE PARK",
+      "type": "free",
+      "icon": "🌿",
+      "description": "Free! Take a rest."
+    }
+  ]
+}

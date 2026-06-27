@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Turnwise Tycoon</title>
+  <link rel="stylesheet" href="css/theme.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <div class="page-wrapper">
+
+    <header class="hero">
+      <div class="dice-row">
+        <span class="die">🎲</span>
+        <span class="die delay1">🎲</span>
+        <span class="die delay2">🎲</span>
+      </div>
+      <h1 class="game-title">TURNWISE<br><span>TYCOON</span></h1>
+      <p class="tagline">Travel &nbsp;·&nbsp; Strategy &nbsp;·&nbsp; Skill &nbsp;·&nbsp; Luck</p>
+    </header>
+
+    <main class="rules-container">
+
+      <section class="rules-intro">
+        <p>A 2-player board game where <strong>luck meets skill</strong>. Roll dice, buy properties, and crush your opponent in action-packed mini-games!</p>
+      </section>
+
+      <div class="rules-grid">
+
+        <div class="rule-card" style="--accent:#4CAF84">
+          <div class="rule-icon">🏁</div>
+          <h3>Game Start</h3>
+          <ul>
+            <li>Both players start with <strong>$500</strong></li>
+            <li>Roll a dice — highest number goes first</li>
+            <li>Turns alternate between players</li>
+          </ul>
+        </div>
+
+        <div class="rule-card" style="--accent:#E8A838">
+          <div class="rule-icon">🎲</div>
+          <h3>Turn Flow</h3>
+          <ul>
+            <li>Roll the dice to move forward</li>
+            <li>Land on a tile → tile action triggers</li>
+            <li>A turn timer keeps things fast!</li>
+          </ul>
+        </div>
+
+        <div class="rule-card" style="--accent:#5B8DD9">
+          <div class="rule-icon">🏘️</div>
+          <h3>Properties (16 Tiles)</h3>
+          <ul>
+            <li>Buy unowned properties you land on</li>
+            <li>Upgrade up to Level 3 for higher rent</li>
+            <li>Opponents pay rent when they land!</li>
+          </ul>
+        </div>
+
+        <div class="rule-card" style="--accent:#9B5DE5">
+          <div class="rule-icon">🎮</div>
+          <h3>Mini-Games (4 Tiles)</h3>
+          <ul>
+            <li>Both players compete in a mini-game</li>
+            <li><strong>Hot Zone Dash</strong> — race to hot zones</li>
+            <li><strong>Maze Duel</strong> — navigate the maze first</li>
+            <li><strong>Lightning Reaction ⚡</strong> — press fast after the flash, slowest player loses money</li>
+            <li><strong>Flash Cards 🧠</strong> — memorize and recall sequence, wrong answer gets penalized</li>
+          </ul>
+        </div>
+
+        <div class="rule-card" style="--accent:#F15BB5">
+          <div class="rule-icon">🎁⚠️</div>
+          <h3>Special Tiles</h3>
+          <ul>
+            <li><span class="tag bonus">BONUS</span> Collect free money</li>
+            <li><span class="tag penalty">PENALTY</span> Lose some money</li>
+            <li><span class="tag jail">JAIL</span> Skip a turn or pay $50</li>
+          </ul>
+        </div>
+
+        <div class="rule-card" style="--accent:#E84040">
+          <div class="rule-icon">🏆</div>
+          <h3>Winning</h3>
+          <ul>
+            <li>Most money after <strong>10 rounds</strong> wins</li>
+            <li>Or — bankrupt your opponent!</li>
+            <li>Higher difficulty = bigger rewards 🔥</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <section class="minigame-preview">
+        <h2>⚡ Mini-Games Explained</h2>
+        <div class="mg-cards">
+          <div class="mg-card">
+            <div class="mg-icon">🔥</div>
+            <h4>Hot Zone Dash</h4>
+            <p>Random glowing hot zones appear on a grid. Race to reach and hold them. Points = speed + control!</p>
+          </div>
+          <div class="mg-card">
+            <div class="mg-icon">🧩</div>
+            <h4>Maze Duel</h4>
+            <p>Both players navigate identical mazes. First to reach the exit wins. Obstacles increase with difficulty!</p>
+          </div>
+          <div class="mg-card">
+            <div class="mg-icon">⚡</div>
+            <h4>Lightning Reaction</h4>
+            <p>Tap the key as fast as possible when the screen flashes. The slowest player loses money.</p>
+          </div>
+          <div class="mg-card">
+            <div class="mg-icon">🧠</div>
+            <h4>Flash Cards Memory</h4>
+            <p>Memorize the sequence of flash cards and recall it correctly. Wrong answers get penalized.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="difficulty-section">
+        <h2>🎯 Choose Difficulty</h2>
+        <div class="diff-buttons">
+          <button class="diff-btn easy active" onclick="setDifficulty('easy')">😊 Easy</button>
+          <button class="diff-btn hard" onclick="setDifficulty('hard')">💀 Hard</button>
+        </div>
+        <p class="diff-desc" id="diffDesc">Relaxed speed, lower rewards. Great for learning the game.</p>
+      </section>
+
+      <section class="start-section">
+        <button class="start-btn" onclick="startGame()">
+          🎲 REGISTER & START
+        </button>
+        <p class="start-note">Both players ready? Hit the button to begin!</p>
+        <a class="leaderboard-btn" href="leaderboard.html">🏆 LEADERBOARD</a>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      <p>Turnwise Tycoon &copy; 2025 &nbsp;·&nbsp; Travel · Strategy · Skill · Luck</p>
+    </footer>
+
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

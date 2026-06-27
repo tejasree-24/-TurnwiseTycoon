@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turnwise Tycoon - Register</title>
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    body { overflow-x: hidden; }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 7vw, 5.2rem);
+      line-height: 1.05;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      text-shadow: var(--glow-cyan);
+    }
+
+    .title span { color: var(--neon-pink); text-shadow: var(--glow-pink); }
+
+    .subtitle {
+      margin-top: 12px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.86rem;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+
+    .panel {
+      padding: 22px;
+    }
+
+    .panel h2,
+    .panel h3 {
+      font-family: var(--font-display);
+      color: var(--neon-pink);
+      text-shadow: var(--glow-pink);
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 12px;
+      font: inherit;
+      font-family: var(--font-body);
+    }
+
+    .avatar-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-option {
+      flex: 1 1 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(168, 85, 247, 0.4);
+      background: rgba(8, 2, 22, 0.6);
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      user-select: none;
+      font-size: 1.45rem;
+    }
+
+    .avatar-option input { display: none; }
+
+    .avatar-option.active {
+      border-color: var(--neon-cyan);
+      box-shadow: var(--glow-cyan);
+      transform: translateY(-1px);
+    }
+
+    .color-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .color-option {
+      min-height: 44px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .color-option input { display: none; }
+
+    .color-option.active {
+      border-color: var(--neon-cyan);
+      box-shadow: var(--glow-cyan);
+    }
+
+    .color-option::after {
+      content: attr(data-label);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+
+    .actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn { padding: 14px 22px; min-width: 170px; }
+
+    .summary {
+      display: grid;
+      gap: 14px;
+    }
+
+    .summary-card {
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(168, 85, 247, 0.08);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+    }
+
+    .summary-card strong { color: var(--neon-cyan); }
+
+    .hint {
+      margin-top: 14px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .error {
+      margin-top: 12px;
+      min-height: 1.2em;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 900px) {
+      .shell { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 720px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .color-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1 class="title">Turnwise <span>Tycoon</span></h1>
+      <p class="subtitle">Player registration • Difficulty setup • Jungle expedition begins</p>
+    </header>
+
+    <div class="shell">
+      <section class="panel">
+        <h2>Register Players</h2>
+        <form id="registerForm">
+          <div class="form-grid">
+            <div class="field">
+              <label for="player1Name">Player 1 Name</label>
+              <input id="player1Name" name="player1Name" type="text" maxlength="18" placeholder="Enter Player 1 name" required />
+            </div>
+            <div class="field">
+              <label for="player2Name">Player 2 Name</label>
+              <input id="player2Name" name="player2Name" type="text" maxlength="18" placeholder="Enter Player 2 name" required />
+            </div>
+
+            <div class="field">
+              <label>Player 1 Avatar</label>
+              <div class="avatar-row" data-player="1">
+                <label class="avatar-option active"><input type="radio" name="p1Avatar" value="🦁" checked />🦁</label>
+                <label class="avatar-option"><input type="radio" name="p1Avatar" value="🐯" />🐯</label>
+                <label class="avatar-option"><input type="radio" name="p1Avatar" value="🦊" />🦊</label>
+                <label class="avatar-option"><input type="radio" name="p1Avatar" value="🐵" />🐵</label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Player 2 Avatar</label>
+              <div class="avatar-row" data-player="2">
+                <label class="avatar-option active"><input type="radio" name="p2Avatar" value="🦅" checked />🦅</label>
+                <label class="avatar-option"><input type="radio" name="p2Avatar" value="🐺" />🐺</label>
+                <label class="avatar-option"><input type="radio" name="p2Avatar" value="🐢" />🐢</label>
+                <label class="avatar-option"><input type="radio" name="p2Avatar" value="🦉" />🦉</label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Player 1 Color</label>
+              <div class="color-row" data-player="1">
+                <label class="color-option active" data-label="Emerald" style="background:#3b8f58"><input type="radio" name="p1Color" value="#3b8f58" checked /></label>
+                <label class="color-option" data-label="Amber" style="background:#c8960c"><input type="radio" name="p1Color" value="#c8960c" /></label>
+                <label class="color-option" data-label="Teal" style="background:#2f9c8f"><input type="radio" name="p1Color" value="#2f9c8f" /></label>
+                <label class="color-option" data-label="Crimson" style="background:#7d2a26"><input type="radio" name="p1Color" value="#7d2a26" /></label>
+              </div>
+            </div>
+            <div class="field">
+              <label>Player 2 Color</label>
+              <div class="color-row" data-player="2">
+                <label class="color-option active" data-label="Gold" style="background:#b8871f"><input type="radio" name="p2Color" value="#b8871f" checked /></label>
+                <label class="color-option" data-label="Sky" style="background:#3c7ea8"><input type="radio" name="p2Color" value="#3c7ea8" /></label>
+                <label class="color-option" data-label="Moss" style="background:#4b6f34"><input type="radio" name="p2Color" value="#4b6f34" /></label>
+                <label class="color-option" data-label="Violet" style="background:#6a4b8a"><input type="radio" name="p2Color" value="#6a4b8a" /></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="difficulty">Difficulty</label>
+              <select id="difficulty" name="difficulty">
+                <option value="easy">Easy</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn-primary" type="submit">Start Game</button>
+            <a class="btn btn-secondary" href="index.html">Back to Home</a>
+          </div>
+          <div class="error" id="registerError"></div>
+        </form>
+      </section>
+
+      <aside class="panel">
+        <h3>Match Summary</h3>
+        <div class="summary">
+          <div class="summary-card"><strong>1.</strong> Enter both player names.</div>
+          <div class="summary-card"><strong>2.</strong> Pick jungle avatars and colors.</div>
+          <div class="summary-card"><strong>3.</strong> Choose the difficulty level.</div>
+          <div class="summary-card"><strong>4.</strong> Click Start Game to save settings and continue.</div>
+        </div>
+        <p class="hint">Your selections are saved in localStorage and sent to the backend registration endpoint before the game starts.</p>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('registerForm');
+    const errorBox = document.getElementById('registerError');
+    const difficulty = document.getElementById('difficulty');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const apiBase = window.location.protocol === 'file:' ? 'http://localhost:3000' : '';
+
+    function syncActiveChoice(groupSelector, activeClass = 'active') {
+      document.querySelectorAll(groupSelector).forEach(group => {
+        group.addEventListener('change', event => {
+          if (!event.target.matches('input[type="radio"]')) return;
+          group.querySelectorAll('.avatar-option, .color-option').forEach(option => option.classList.remove(activeClass));
+          const label = event.target.closest('label');
+          if (label) label.classList.add(activeClass);
+        });
+      });
+    }
+
+    syncActiveChoice('.avatar-row');
+    syncActiveChoice('.color-row');
+
+    function getSelectedValue(name) {
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : '';
+    }
+
+    let hasSavedGame = false;
+    let forceFreshStart = false;
+
+    function getAuthToken() {
+      return localStorage.getItem('token') || localStorage.getItem('turnwiseAuthToken') || '';
+    }
+
+    function getAuthUser() {
+      return localStorage.getItem('username') || localStorage.getItem('turnwiseAuthUser') || '';
+    }
+
+    function authHeaders() {
+      const token = getAuthToken();
+      return token ? { Authorization: `Bearer ${token}` } : {};
+    }
+
+    async function callJson(url, options = {}) {
+      const response = await fetch(`${apiBase}${url}`, options);
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.error || `HTTP ${response.status}`);
+      }
+      return data;
+    }
+
+    async function checkSavedGame() {
+      const data = await callJson('/api/load-game', {
+        headers: {
+          ...authHeaders(),
+        },
+      });
+      return data.savedGame || null;
+    }
+
+    async function deleteSavedGame() {
+      await callJson('/api/delete-save', {
+        method: 'DELETE',
+        headers: {
+          ...authHeaders(),
+        },
+      });
+    }
+
+    function attachStartNewButton() {
+      const actions = document.querySelector('.actions');
+      if (!actions || document.getElementById('startFreshBtn')) {
+        return;
+      }
+
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.id = 'startFreshBtn';
+      button.className = 'btn btn-secondary';
+      button.textContent = 'Start New Game';
+      button.addEventListener('click', async () => {
+        errorBox.textContent = '';
+        forceFreshStart = true;
+        form.requestSubmit();
+      });
+
+      actions.insertBefore(button, actions.firstElementChild.nextElementSibling);
+    }
+
+    async function initRegisterMode() {
+      const token = getAuthToken();
+      if (!token) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      const user = getAuthUser();
+      const p1Name = document.getElementById('player1Name');
+      if (user && p1Name && !p1Name.value.trim()) {
+        p1Name.value = user;
+      }
+
+      try {
+        const savedGame = await checkSavedGame();
+        hasSavedGame = Boolean(savedGame);
+
+        if (hasSavedGame) {
+          localStorage.setItem('turnwiseServerSavedGame', JSON.stringify(savedGame));
+          localStorage.setItem('turnwiseUseSavedGame', '1');
+          if (submitBtn) {
+            submitBtn.textContent = 'Resume Game';
+          }
+          attachStartNewButton();
+        } else {
+          localStorage.removeItem('turnwiseServerSavedGame');
+          localStorage.setItem('turnwiseUseSavedGame', '0');
+          if (submitBtn) {
+            submitBtn.textContent = 'Start New Game';
+          }
+        }
+      } catch (error) {
+        errorBox.textContent = error.message || 'Could not load saved game status.';
+      }
+    }
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      errorBox.textContent = '';
+
+      const token = getAuthToken();
+      if (!token) {
+        window.location.href = 'login.html';
+        return;
+      }
+
+      if (hasSavedGame && !forceFreshStart) {
+        localStorage.setItem('turnwiseUseSavedGame', '1');
+        window.location.href = 'game.html';
+        return;
+      }
+
+      if (hasSavedGame && forceFreshStart) {
+        try {
+          await deleteSavedGame();
+        } catch (error) {
+          errorBox.textContent = error.message || 'Failed to clear saved game.';
+          forceFreshStart = false;
+          return;
+        }
+      }
+
+      localStorage.removeItem('turnwiseServerSavedGame');
+      localStorage.setItem('turnwiseUseSavedGame', '0');
+      hasSavedGame = false;
+      forceFreshStart = false;
+
+      const payload = {
+        players: [
+          {
+            name: document.getElementById('player1Name').value.trim(),
+            avatar: getSelectedValue('p1Avatar'),
+            color: getSelectedValue('p1Color'),
+          },
+          {
+            name: document.getElementById('player2Name').value.trim(),
+            avatar: getSelectedValue('p2Avatar'),
+            color: getSelectedValue('p2Color'),
+          },
+        ],
+        difficulty: difficulty.value,
+      };
+
+      if (!payload.players[0].name || !payload.players[1].name) {
+        errorBox.textContent = 'Please enter both player names.';
+        return;
+      }
+
+      localStorage.setItem('turnwisePlayers', JSON.stringify(payload.players));
+      localStorage.setItem('difficulty', payload.difficulty);
+      localStorage.setItem('turnwiseRegistration', JSON.stringify(payload));
+      localStorage.setItem('turnwiseUseSavedGame', '0');
+
+      try {
+        await fetch(`${apiBase}/api/register-game`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+      } catch (error) {
+        console.error('Registration save failed:', error);
+      }
+
+      window.location.href = 'game.html';
+    });
+
+    initRegisterMode();
+  </script>
+</body>
+</html>
